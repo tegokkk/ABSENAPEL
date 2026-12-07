@@ -18,11 +18,15 @@ model User {
   password    String
   role        String          @default("MAHASISWA") // ADMIN or MAHASISWA
   name        String
-  npm         String?         @unique
-  kelas       String? // e.g., "MI 4A", "MI 4B", null for ADMIN
-  kelasId     Int?
-  kelasRef    Kelas?          @relation(fields: [kelasId], references: [id])
-  attendances Attendance[]
+  npm             String?         @unique
+  kelas           String? // e.g., "MI 4A", "MI 4B", null for ADMIN
+  kelasId         Int?
+  kelasRef        Kelas?          @relation(fields: [kelasId], references: [id])
+  email           String?
+  no_hp           String?
+  alamat          String?
+  profile_picture String?
+  attendances     Attendance[]
   izin        PengajuanIzin[]
   logs        ActivityLog[]
 

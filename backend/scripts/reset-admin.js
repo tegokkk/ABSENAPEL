@@ -12,7 +12,8 @@ async function main() {
   }
   
   // Reset password admin
-  const adminPasswordHash = await bcrypt.hash('APEL123', 10);
+  const targetPassword = process.argv[2] || 'APEL111';
+  const adminPasswordHash = await bcrypt.hash(targetPassword, 10);
   
   await prisma.user.upsert({
     where: { username: 'TIMDIS1' },
@@ -25,9 +26,9 @@ async function main() {
     create: { username: 'TIMDIS2', password: adminPasswordHash, name: 'Admin TIMDIS 2', role: 'ADMIN' }
   });
   
-  console.log('\n✅ Password TIMDIS1 dan TIMDIS2 berhasil direset!');
-  console.log('   Login: TIMDIS1 / APEL123');
-  console.log('   Login: TIMDIS2 / APEL123');
+  console.log(`\n✅ Password TIMDIS1 dan TIMDIS2 berhasil diupdate ke: ${targetPassword}`);
+  console.log(`   Login: TIMDIS1 / ${targetPassword}`);
+  console.log(`   Login: TIMDIS2 / ${targetPassword}`);
 }
 
 main()

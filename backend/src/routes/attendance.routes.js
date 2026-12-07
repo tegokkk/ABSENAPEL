@@ -137,6 +137,12 @@ router.post(
           platform: platform || null,
           nama_lokasi_aktif: activeLocation.nama_lokasi,
         },
+        include: {
+          user: {
+            select: { name: true, npm: true, kelas: true, username: true },
+          },
+          jadwal: true,
+        },
       });
 
       res.json({ 
@@ -188,6 +194,7 @@ router.get("/api/attendance", authMiddleware, async (req, res) => {
         user: {
           select: { name: true, username: true, kelas: true, npm: true },
         },
+        jadwal: true,
       },
       orderBy: { created_at: "desc" },
     });

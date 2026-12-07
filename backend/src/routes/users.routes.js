@@ -148,4 +148,97 @@ router.put(
   },
 );
 
+// =============================================
+// PROFILE — Authenticated User Self-Service
+// =============================================
+
+router.get("/api/profile", authMiddleware, async (req, res) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: req.user.id },
+      select: {
+        id: true,
+        username: true,
+        role: true,
+        name: true,
+        npm: true,
+        kelas: true,
+        email: true,
+        no_hp: true,
+        alamat: true,
+        profile_picture: true,
+      },
+    });
+    if (!user) return res.status(404).json({ error: "User tidak ditemukan" });
+    res.json(user);
+  } catch (error) {
+    console.error("[GET PROFILE ERROR]", error);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
+router.put("/api/profile", authMiddleware, async (req, res) => {
+  try {
+    const { email, no_hp, alamat, profile_picture } = req.body;
+
+    const cleanEmail =
+      typeof email === "string" && email.trim() ? email.trim() : null;
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return res.status(400).json({ error: "Format email tidak valid" });
+    }
+
+    const cleanNoHp =
+      typeof no_hp === "string" && no_hp.trim() ? no_hp.trim() : null;
+    if (cleanNoHp && cleanNoHp.length > 25) {
+      return res.status(400).json({ error: "Nomor HP maksimal 25 karakter" });
+    }
+
+    const cleanAlamat =
+      typeof alamat === "string" && alamat.trim() ? alamat.trim() : null;
+
+    let cleanPicture = undefined;
+    if (profile_picture === null || profile_picture === "") {
+      cleanPicture = null;
+    } else if (typeof profile_picture === "string") {
+      if (profile_picture.length > 3 * 1024 * 1024) {
+        return res
+          .status(400)
+          .json({ error: "Ukuran foto profil terlalu besar (maks 2 MB)" });
+      }
+      cleanPicture = profile_picture;
+    }
+
+    const updateData = {
+      email: cleanEmail,
+      no_hp: cleanNoHp,
+      alamat: cleanAlamat,
+    };
+    if (cleanPicture !== undefined) {
+      updateData.profile_picture = cleanPicture;
+    }
+
+    const updated = await prisma.user.update({
+      where: { id: req.user.id },
+      data: updateData,
+      select: {
+        id: true,
+        username: true,
+        role: true,
+        name: true,
+        npm: true,
+        kelas: true,
+        email: true,
+        no_hp: true,
+        alamat: true,
+        profile_picture: true,
+      },
+    });
+
+    res.json({ message: "Profil berhasil diperbarui", user: updated });
+  } catch (error) {
+    console.error("[UPDATE PROFILE ERROR]", error);
+    res.status(500).json({ error: "Gagal memperbarui profil" });
+  }
+});
+
 module.exports = router;

@@ -7,14 +7,14 @@ Dibuat: 10 September 2026.
 
 ## Daftar Unit
 
-| Kode unit | Judul unit |
-|---|---|
-| J.620100.005.02 | Mengimplementasikan user interface |
+| Kode unit       | Judul unit                                                                            |
+| --------------- | ------------------------------------------------------------------------------------- |
+| J.620100.005.02 | Mengimplementasikan user interface                                                    |
 | J.620100.010.01 | Menerapkan perintah eksekusi bahasa pemrograman berbasis teks, grafik, dan multimedia |
-| J.620100.015.01 | Menyusun fungsi, file, atau sumber daya pemrograman dalam organisasi yang rapi |
-| J.620100.016.01 | Menulis kode dengan prinsip sesuai guidelines dan best practices |
-| J.620100.017.02 | Mengimplementasikan pemrograman terstruktur |
-| J.620100.019.02 | Menggunakan library atau komponen pre-existing |
+| J.620100.015.01 | Menyusun fungsi, file, atau sumber daya pemrograman dalam organisasi yang rapi        |
+| J.620100.016.01 | Menulis kode dengan prinsip sesuai guidelines dan best practices                      |
+| J.620100.017.02 | Mengimplementasikan pemrograman terstruktur                                           |
+| J.620100.019.02 | Menggunakan library atau komponen pre-existing                                        |
 
 ---
 
@@ -22,14 +22,14 @@ Dibuat: 10 September 2026.
 
 ### Fitur yang Diimplementasikan
 
-| Fitur | File | Deskripsi |
-|---|---|---|
-| Halaman login | `frontend/src/pages/Login.jsx` | Form login dengan validasi dan pesan error |
-| Dashboard mahasiswa | `frontend/src/pages/UserDashboard.jsx` | Grid 3 kolom: info pengguna, kamera selfie, lokasi, riwayat |
-| Dashboard admin | `frontend/src/pages/AdminDashboard.jsx` | Tab manajemen: absensi, jadwal, izin, lokasi, data mahasiswa |
-| Komponen UI reusable | `frontend/src/components/ui/` | Button, Input, Select, Card, Modal, Badge, Table, Feedback |
-| Modal pengajuan izin | `UserDashboard.jsx` — `<Modal>` | Form multi-field dengan upload lampiran |
-| Notifikasi toast | `frontend/src/components/ui/Feedback.jsx` | Pesan sukses/error/warning non-intrusive |
+| Fitur                | File                                      | Deskripsi                                                    |
+| -------------------- | ----------------------------------------- | ------------------------------------------------------------ |
+| Halaman login        | `frontend/src/pages/Login.jsx`            | Form login dengan validasi dan pesan error                   |
+| Dashboard mahasiswa  | `frontend/src/pages/UserDashboard.jsx`    | Grid 3 kolom: info pengguna, kamera selfie, lokasi, riwayat  |
+| Dashboard admin      | `frontend/src/pages/AdminDashboard.jsx`   | Tab manajemen: absensi, jadwal, izin, lokasi, data mahasiswa |
+| Komponen UI reusable | `frontend/src/components/ui/`             | Button, Input, Select, Card, Modal, Badge, Table, Feedback   |
+| Modal pengajuan izin | `UserDashboard.jsx` — `<Modal>`           | Form multi-field dengan upload lampiran                      |
+| Notifikasi toast     | `frontend/src/components/ui/Feedback.jsx` | Pesan sukses/error/warning non-intrusive                     |
 
 ### Cara Demonstrasi
 
@@ -44,13 +44,13 @@ Dibuat: 10 September 2026.
 
 ### Fitur yang Diimplementasikan
 
-| Fitur | File | Deskripsi |
-|---|---|---|
-| Kamera selfie (multimedia) | `frontend/src/components/attendance/SelfieCamera.jsx` | Akses webcam, pratinjau live, tangkap foto |
-| Peta lokasi (grafik) | `frontend/src/components/attendance/AttendanceLocation.jsx` | Peta Leaflet interaktif dengan marker dan radius |
-| Ekspor PDF (grafik) | `frontend/src/reports/attendanceReport.js` | Generate laporan PDF dengan jsPDF & autotable |
-| Ekspor Excel (teks/data) | `frontend/src/reports/attendanceReport.js` | Generate file XLSX dengan ExcelJS |
-| Pengolahan input teks | `frontend/src/pages/` | Semua form: login, jadwal, lokasi, izin |
+| Fitur                      | File                                                        | Deskripsi                                        |
+| -------------------------- | ----------------------------------------------------------- | ------------------------------------------------ |
+| Kamera selfie (multimedia) | `frontend/src/components/attendance/SelfieCamera.jsx`       | Akses webcam, pratinjau live, tangkap foto       |
+| Peta lokasi (grafik)       | `frontend/src/components/attendance/AttendanceLocation.jsx` | Peta Leaflet interaktif dengan marker dan radius |
+| Ekspor PDF (grafik)        | `frontend/src/reports/attendanceReport.js`                  | Generate laporan PDF dengan jsPDF & autotable    |
+| Ekspor Excel (teks/data)   | `frontend/src/reports/attendanceReport.js`                  | Generate file XLSX dengan ExcelJS                |
+| Pengolahan input teks      | `frontend/src/pages/`                                       | Semua form: login, jadwal, lokasi, izin          |
 
 ### Cara Demonstrasi
 
@@ -95,16 +95,16 @@ backend/src/
 
 ### Implementasi
 
-| Praktik | Lokasi | Deskripsi |
-|---|---|---|
-| Komponen reusable | `components/ui/` | Input, Select, Button dll. dengan prop interface yang jelas |
-| Validasi ketat backend | `backend/src/utils/validation.js` | `parseFiniteDecimal`, `validateGps`, `validateSelfie`, `validateLocation` |
-| Autentikasi & otorisasi | `backend/src/middlewares/auth.js` | JWT middleware, `adminOnly` guard |
-| Pembatasan akses | `attendance.routes.js`, `lokasi.routes.js`, dll. | Role check pada setiap endpoint sensitif |
-| Penanganan error | Semua routes | Try-catch, respons HTTP dengan kode status yang sesuai |
-| ESLint | `frontend/.eslintrc.*` | 0 error pada `npm run lint` (10 Sep 2026) |
-| Aria & aksesibilitas | `Input.jsx`, `Select.jsx`, `SelfieCamera.jsx` | `aria-describedby`, `aria-invalid`, `aria-label`, `role` |
-| Guard request duplikat | `attendance.routes.js` | `activeRequests` Set mencegah double-submit |
+| Praktik                 | Lokasi                                           | Deskripsi                                                                 |
+| ----------------------- | ------------------------------------------------ | ------------------------------------------------------------------------- |
+| Komponen reusable       | `components/ui/`                                 | Input, Select, Button dll. dengan prop interface yang jelas               |
+| Validasi ketat backend  | `backend/src/utils/validation.js`                | `parseFiniteDecimal`, `validateGps`, `validateSelfie`, `validateLocation` |
+| Autentikasi & otorisasi | `backend/src/middlewares/auth.js`                | JWT middleware, `adminOnly` guard                                         |
+| Pembatasan akses        | `attendance.routes.js`, `lokasi.routes.js`, dll. | Role check pada setiap endpoint sensitif                                  |
+| Penanganan error        | Semua routes                                     | Try-catch, respons HTTP dengan kode status yang sesuai                    |
+| ESLint                  | `frontend/.eslintrc.*`                           | 0 error pada `npm run lint` (10 Sep 2026)                                 |
+| Aria & aksesibilitas    | `Input.jsx`, `Select.jsx`, `SelfieCamera.jsx`    | `aria-describedby`, `aria-invalid`, `aria-label`, `role`                  |
+| Guard request duplikat  | `attendance.routes.js`                           | `activeRequests` Set mencegah double-submit                               |
 
 ### Bukti Pengujian
 
@@ -119,6 +119,7 @@ backend/src/
 ### Contoh Fungsi, Percabangan, dan Perulangan
 
 #### 1. Fungsi Haversine — Perhitungan Jarak (backend)
+
 **File:** `backend/src/utils/distance.js`
 
 ```js
@@ -136,11 +137,13 @@ function getDistance(lat1, lon1, lat2, lon2) {
 ```
 
 #### 2. Percabangan Status Absensi (backend)
+
 **File:** `backend/src/routes/attendance.routes.js`
 
 ```js
 // Percabangan: menentukan status berdasarkan waktu
-const isLate = nowTime > (activeJadwal.batas_terlambat || activeJadwal.waktu_mulai);
+const isLate =
+  nowTime > (activeJadwal.batas_terlambat || activeJadwal.waktu_mulai);
 const status = isLate ? "TERLAMBAT" : "HADIR";
 
 // Percabangan: tolak jika jarak melebihi radius
@@ -155,6 +158,7 @@ if (distance > adminRadius) {
 ```
 
 #### 3. Perulangan — Rekap Per Kelas (backend)
+
 **File:** `backend/src/routes/attendance.routes.js`
 
 ```js
@@ -162,22 +166,32 @@ if (distance > adminRadius) {
 const byKelas = {};
 const classes = ["MI 4A", "MI 4B", "MI 4C", "MI 4D"];
 for (const kelas of classes) {
-  byKelas[kelas] = todayAttendances.filter((a) => a.user.kelas === kelas).length;
+  byKelas[kelas] = todayAttendances.filter(
+    (a) => a.user.kelas === kelas,
+  ).length;
 }
 ```
 
 #### 4. Alur Validasi Selfie (backend)
+
 **File:** `backend/src/utils/validation.js`
 
 ```js
 // Fungsi bertingkat: cek format → cek base64 → cek magic bytes → decode piksel
 async function validateSelfie(value) {
-  if (!value) throw new ValidationError('Foto selfie wajib disertakan.');
-  if (typeof value !== 'string' || !value.startsWith(SELFIE_PREFIX)) {
-    throw new ValidationError('Foto selfie harus berupa gambar JPEG dalam format data URL base64.');
+  if (!value) throw new ValidationError("Foto selfie wajib disertakan.");
+  if (typeof value !== "string" || !value.startsWith(SELFIE_PREFIX)) {
+    throw new ValidationError(
+      "Foto selfie harus berupa gambar JPEG dalam format data URL base64.",
+    );
   }
   // ... cek ukuran, validasi base64, cek magic bytes 0xFF 0xD8
-  await sharp(buffer, { failOn: 'warning', limitInputPixels: MAX_SELFIE_PIXELS }).raw().toBuffer();
+  await sharp(buffer, {
+    failOn: "warning",
+    limitInputPixels: MAX_SELFIE_PIXELS,
+  })
+    .raw()
+    .toBuffer();
   return value;
 }
 ```
@@ -203,20 +217,20 @@ Permintaan absensi masuk
 
 ### Daftar Library
 
-| Library | Digunakan Untuk | Lokasi Penggunaan |
-|---|---|---|
-| **React** | Framework UI, state, hooks | Seluruh `frontend/src/` |
-| **Axios** | HTTP request ke backend API | `frontend/src/services/` |
-| **Leaflet** (React-Leaflet) | Peta interaktif dengan marker dan radius | `AttendanceLocation.jsx` |
-| **React Webcam** | Akses kamera dan tangkap foto | `SelfieCamera.jsx` |
-| **Lucide React** | Icon vektor konsisten | Seluruh komponen UI |
-| **Express** | Framework server HTTP | `backend/server.js`, semua routes |
-| **Prisma** | ORM akses database PostgreSQL | `backend/src/utils/prisma.js`, semua routes |
-| **ExcelJS** | Generate file Excel (.xlsx) | `frontend/src/reports/attendanceReport.js` |
-| **jsPDF** + autotable | Generate file PDF | `frontend/src/reports/attendanceReport.js` |
-| **Sharp** | Decode & validasi gambar JPEG | `backend/src/utils/validation.js` |
-| **bcryptjs** | Hash password | `backend/src/routes/auth.routes.js` |
-| **jsonwebtoken** | Buat & verifikasi JWT | `backend/src/middlewares/auth.js` |
+| Library                     | Digunakan Untuk                          | Lokasi Penggunaan                           |
+| --------------------------- | ---------------------------------------- | ------------------------------------------- |
+| **React**                   | Framework UI, state, hooks               | Seluruh `frontend/src/`                     |
+| **Axios**                   | HTTP request ke backend API              | `frontend/src/services/`                    |
+| **Leaflet** (React-Leaflet) | Peta interaktif dengan marker dan radius | `AttendanceLocation.jsx`                    |
+| **React Webcam**            | Akses kamera dan tangkap foto            | `SelfieCamera.jsx`                          |
+| **Lucide React**            | Icon vektor konsisten                    | Seluruh komponen UI                         |
+| **Express**                 | Framework server HTTP                    | `backend/server.js`, semua routes           |
+| **Prisma**                  | ORM akses database PostgreSQL            | `backend/src/utils/prisma.js`, semua routes |
+| **ExcelJS**                 | Generate file Excel (.xlsx)              | `frontend/src/reports/attendanceReport.js`  |
+| **jsPDF** + autotable       | Generate file PDF                        | `frontend/src/reports/attendanceReport.js`  |
+| **Sharp**                   | Decode & validasi gambar JPEG            | `backend/src/utils/validation.js`           |
+| **bcryptjs**                | Hash password                            | `backend/src/routes/auth.routes.js`         |
+| **jsonwebtoken**            | Buat & verifikasi JWT                    | `backend/src/middlewares/auth.js`           |
 
 ### Cara Demonstrasi
 
@@ -231,13 +245,13 @@ Permintaan absensi masuk
 
 ### Penamaan
 
-| Tipe | Konvensi | Contoh |
-|---|---|---|
-| Komponen React | PascalCase | `SelfieCamera.jsx`, `UserDashboard.jsx` |
-| File utilitas | camelCase | `validation.js`, `dateTime.js` |
-| File routes | `*.routes.js` | `attendance.routes.js` |
-| Konstanta | UPPER_SNAKE_CASE | `MAX_SELFIE_BYTES`, `SELFIE_PREFIX` |
-| CSS class | `kebab-case` | `form-input`, `surface-hero` |
+| Tipe           | Konvensi         | Contoh                                  |
+| -------------- | ---------------- | --------------------------------------- |
+| Komponen React | PascalCase       | `SelfieCamera.jsx`, `UserDashboard.jsx` |
+| File utilitas  | camelCase        | `validation.js`, `dateTime.js`          |
+| File routes    | `*.routes.js`    | `attendance.routes.js`                  |
+| Konstanta      | UPPER_SNAKE_CASE | `MAX_SELFIE_BYTES`, `SELFIE_PREFIX`     |
+| CSS class      | `kebab-case`     | `form-input`, `surface-hero`            |
 
 ### Struktur Respons API
 

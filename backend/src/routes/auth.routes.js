@@ -50,6 +50,10 @@ router.post("/api/login", async (req, res) => {
         name: user.name,
         kelas: user.kelas,
         npm: user.npm,
+        email: user.email || null,
+        no_hp: user.no_hp || null,
+        alamat: user.alamat || null,
+        profile_picture: user.profile_picture || null,
       },
     });
   } catch (error) {
